@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sofi — Odak &amp; Ambiyans Asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="app-favicon" rel="icon" type="image/png" href="assets/icons/app-icon-light.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Desktop Studio Backdrop Wrapper (transparent full-bleed on mobile) -->
+  <div class="studio-stage">
+    <div class="device-frame" id="device-frame">
+      <!-- Subtle Mobile Status Bar (desktop preview polish) -->
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time" id="status-time">20:32</span>
+        <div class="status-notch"></div>
+        <div class="status-icons">
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+            <rect x="0" y="6" width="2.4" height="5" rx="1" fill="currentColor" opacity="0.45"/>
+            <rect x="4" y="4" width="2.4" height="7" rx="1" fill="currentColor" opacity="0.7"/>
+            <rect x="8" y="2" width="2.4" height="9" rx="1" fill="currentColor" opacity="0.9"/>
+            <rect x="12" y="0" width="2.4" height="11" rx="1" fill="currentColor"/>
+          </svg>
+          <svg width="20" height="11" viewBox="0 0 22 11" fill="none">
+            <rect x="0.75" y="0.75" width="17.5" height="9.5" rx="3" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+            <rect x="2.6" y="2.6" width="12.5" height="5.8" rx="1.6" fill="currentColor"/>
+            <path d="M20 3.7C20.8 4 21.2 4.7 21.2 5.5C21.2 6.3 20.8 7 20 7.3V3.7Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Screen Viewport -->
+      <main class="app-viewport" id="app-viewport">
+
+        <!-- =================================================
+             SCREEN A: ANA SAYFA (HOME)
+             ================================================= -->
+        <section class="screen active" id="screen-home" data-screen="home">
+          <header class="top-header">
+            <div class="brand-cluster brand-wordmark-cluster">
+              <h1 class="sofi-wordmark-wrap" aria-label="Sofi">
+                <img class="sofi-wordmark light-only" src="assets/icons/sofi-logo-light.png" alt="Sofi" />
+                <img class="sofi-wordmark dark-only" src="assets/icons/sofi-logo-dark.png" alt="Sofi" />
+              </h1>
+              <p class="header-greeting" id="home-greeting">İyi çalışmalar, @trakyadacicek</p>
+            </div>
+            <div class="top-actions">
+              <button class="icon-btn" data-nav="notifications" aria-label="Bildirimler">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 4.5 2 6 2 6H4.5s2-1.5 2-6Z"/>
+                  <path d="M10.2 19a2 2 0 0 0 3.6 0"/>
+                </svg>
+                <span class="notif-dot" id="home-notif-dot"></span>
+              </button>
+              <button class="icon-btn" data-nav="settings" aria-label="Ayarlar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3.2"/>
+                  <path d="M19.4 15a1.6 1.6 0 0 0 .32 1.76l.06.06a1.9 1.9 0 0 1-2.68 2.68l-.06-.06a1.6 1.6 0 0 0-1.76-.32 1.6 1.6 0 0 0-.96 1.46V21a1.9 1.9 0 0 1-3.8 0v-.08a1.6 1.6 0 0 0-.96-1.46 1.6 1.6 0 0 0-1.76.32l-.06.06a1.9 1.9 0 1 1-2.68-2.68l.06-.06a1.6 1.6 0 0 0 .32-1.76 1.6 1.6 0 0 0-1.46-.96H3a1.9 1.9 0 0 1 0-3.8h.08a1.6 1.6 0 0 0 1.46-.96 1.6 1.6 0 0 0-.32-1.76l-.06-.06a1.9 1.9 0 0 1 2.68-2.68l.06.06a1.6 1.6 0 0 0 1.76.32h.04a1.6 1.6 0 0 0 .92-1.46V3a1.9 1.9 0 0 1 3.8 0v.08a1.6 1.6 0 0 0 .96 1.46 1.6 1.6 0 0 0 1.76-.32l.06-.06a1.9 1.9 0 0 1 2.68 2.68l-.06.06a1.6 1.6 0 0 0-.32 1.76v.04a1.6 1.6 0 0 0 1.46.92H21a1.9 1.9 0 0 1 0 3.8h-.08a1.6 1.6 0 0 0-1.52.96Z"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Today Soft Pill Summary + Coin Pill + Quick Avatar Pill -->
+          <div class="today-pill-row">
+            <div class="today-summary-pill">
+              <span class="pulse-dot"></span>
+              <span id="home-today-summary">Bugün <strong>50</strong> dk odaklandın</span>
+            </div>
+            <div class="today-right-cluster">
+              <button class="coin-pill tactile-press" id="home-coin-pill" data-nav="customize" aria-label="Sofi Coin Market">
+                <span class="coin-icon" aria-hidden="true"></span>
+                <span id="home-coin-val">50</span>
+              </button>
+              <button class="home-mini-avatar-pill tactile-press" id="home-mini-avatar" aria-label="Avatarını Süsle"></button>
+            </div>
+          </div>
+
+          <!-- Scheduled Pomodoro Group Spotlight (e.g. fushfe 20:00 50x15) -->
+          <section class="soft-card group-spotlight-card" id="home-group-spotlight"></section>
+
+          <!-- Mini Calendar Card -->
+          <section class="soft-card calendar-card">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title" data-i18n="calendarTitle">Odak Takvimi</h2>
+                <p class="section-sub" id="calendar-period-label">Kasım 2026</p>
+              </div>
+              <div class="segmented-control" role="tablist">
+                <button class="seg-btn active" id="cal-btn-weekly" data-cal-view="weekly" data-i18n="viewWeekly">Haftalık</button>
+                <button class="seg-btn" id="cal-btn-monthly" data-cal-view="monthly" data-i18n="viewMonthly">Aylık</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" id="calendar-weekdays"></div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+
+            <!-- Selected Day Detail + Heatmap Legend -->
+            <div class="calendar-footer">
+              <div class="selected-day-detail" id="selected-day-detail"></div>
+              <div class="heatmap-legend" aria-hidden="true">
+                <span data-i18n="heatmapLess">Az</span>
+                <span class="heat-swatch lvl-0"></span>
+                <span class="heat-swatch lvl-1"></span>
+                <span class="heat-swatch lvl-2"></span>
+                <span class="heat-swatch lvl-3"></span>
+                <span class="heat-swatch lvl-4"></span>
+                <span data-i18n="heatmapMore">Yoğun</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Avatar & Milestone Progress Card -->
+          <section class="soft-card milestone-card" id="home-milestone-card">
+            <div class="milestone-top">
+              <div>
+                <h2 class="section-title" data-i18n="milestoneTitle">Avatar &amp; Baraj İlerlemesi</h2>
+                <p class="section-sub" id="milestone-next-label">Sonraki avatar: Havuç</p>
+              </div>
+              <div class="milestone-badge-preview" id="milestone-badge-icon"></div>
+            </div>
+
+            <div class="progress-track-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="milestone-progress-fill" style="width: 66%"></div>
+              </div>
+              <div class="milestone-ticks" id="milestone-ticks"></div>
+            </div>
+
+            <div class="milestone-meta">
+              <span class="milestone-current" id="milestone-current-text">50 / 75 dk</span>
+              <span class="milestone-left-pill" id="milestone-left-pill">25 dk kaldı</span>
+            </div>
+          </section>
+
+          <!-- Mini Blog / Guide Horizontal Carousel -->
+          <section class="guides-section">
+            <div class="section-header-inline">
+              <div>
+                <h2 class="section-title" data-i18n="guidesTitle">Pomodoro Rehberi</h2>
+                <p class="section-sub" data-i18n="guidesSubtitle">Üretim ritmine uygun tekniği seç</p>
+              </div>
+            </div>
+            <div class="guides-carousel" id="guides-carousel"></div>
+          </section>
+        </section>
+
+        <!-- =================================================
+             SCREEN G: POMODORO GRUPLARI (SCHEDULED & LIVE ROOMS)
+             ================================================= -->
+        <section class="screen" id="screen-groups" data-screen="groups">
+          <header class="top-header compact">
+            <div>
+              <h1 class="page-title" data-i18n="groupsTitle">Pomodoro Grupları</h1>
+              <p class="page-subtitle" data-i18n="groupsSubtitle">Planlanan veya canlı ortak odak odalarına katıl</p>
+            </div>
+            <button class="btn-sage-sm tactile-press" id="open-create-group-btn" data-i18n="groupsCreateBtn">+ Planla</button>
+          </header>
+
+          <div class="filter-pills-row" id="groups-filter-pills">
+            <button class="filter-pill active" data-group-filter="all" data-i18n="groupsFilterAll">Tümü</button>
+            <button class="filter-pill" data-group-filter="live" data-i18n="groupsFilterLive">Canlı</button>
+            <button class="filter-pill" data-group-filter="scheduled" data-i18n="groupsFilterScheduled">Planlı</button>
+            <button class="filter-pill" data-group-filter="joined" data-i18n="groupsFilterJoined">Katıldıklarım</button>
+          </div>
+
+          <div class="groups-list" id="groups-list"></div>
+        </section>
+
+        <!-- =================================================
+             SCREEN H: AVATAR SÜSLEME & COIN MARKET (STYLE STUDIO)
+             ================================================= -->
+        <section class="screen" id="screen-customize" data-screen="customize">
+          <header class="top-header compact">
+            <div>
+              <h1 class="page-title" data-i18n="customizeTitle">Süsle &amp; Market</h1>
+              <p class="page-subtitle" data-i18n="customizeSubtitle">1 dk odak = 1 Coin · Aksesuar aç ve tarzını oluştur</p>
+            </div>
+            <div class="coin-pill large" id="customize-coin-pill">
+              <span class="coin-icon" aria-hidden="true"></span>
+              <span id="customize-coin-val">50</span>
+            </div>
+          </header>
+
+          <!-- Live Avatar Stage -->
+          <section class="soft-card customize-stage-card">
+            <div class="stage-toolbar-row">
+              <button class="chip-action-btn tactile-press" id="customize-random-btn" data-i18n="customizeRandomBtn">Rastgele</button>
+              <span class="customize-username-pill" id="customize-username-pill">@trakyadacicek</span>
+              <button class="chip-action-btn tactile-press" id="customize-clear-btn" data-i18n="customizeClearBtn">Temizle</button>
+            </div>
+
+            <div class="customize-stage-glow" id="customize-stage-glow">
+              <div class="customize-stage-avatar" id="customize-stage-avatar"></div>
+            </div>
+            <div class="customize-stage-meta">
+              <span class="customize-preview-note hidden" id="customize-preview-note"></span>
+            </div>
+
+            <!-- Inline Try-On & Market Purchase Bar (shown when previewing a locked market item) -->
+            <div class="market-buy-bar hidden" id="market-buy-bar"></div>
+
+            <!-- Fruit & Veggie Avatar Switcher Strip -->
+            <p class="mini-label" style="margin: 12px 0 8px;" data-i18n="customizeAvatarBarLabel">Meyve &amp; Sebze Avatarların</p>
+            <div class="customize-avatar-bar" id="customize-avatar-bar"></div>
+          </section>
+
+          <!-- Accessory Category Tabs + Market Filter + Picker Grid -->
+          <section class="soft-card customize-wardrobe-card">
+            <div class="wardrobe-tabs four-col" id="wardrobe-tabs" role="tablist">
+              <button class="wardrobe-tab active" data-acc-cat="hat" role="tab">
+                <img src="assets/accessories/hat-crown.png" alt="" />
+                <span data-i18n="customizeSlotHat">Şapka</span>
+              </button>
+              <button class="wardrobe-tab" data-acc-cat="headband" role="tab">
+                <img src="assets/accessories/head-headphones.png" alt="" />
+                <span data-i18n="customizeSlotHeadband">Taç &amp; Kulak</span>
+              </button>
+              <button class="wardrobe-tab" data-acc-cat="glasses" role="tab">
+                <img src="assets/accessories/glasses-heart.png" alt="" />
+                <span data-i18n="customizeSlotGlasses">Gözlük</span>
+              </button>
+              <button class="wardrobe-tab" data-acc-cat="neck" role="tab">
+                <img src="assets/accessories/neck-scarf-stripe.png" alt="" />
+                <span data-i18n="customizeSlotNeck">Boyun</span>
+              </button>
+            </div>
+
+            <div class="filter-pills-row wardrobe-filter-row" id="wardrobe-filter-pills">
+              <button class="filter-pill active" data-wardrobe-filter="all" data-i18n="customizeFilterAll">Tümü</button>
+              <button class="filter-pill" data-wardrobe-filter="owned" data-i18n="customizeFilterOwned">Dolabım</button>
+              <button class="filter-pill" data-wardrobe-filter="market" data-i18n="customizeFilterMarket">Market</button>
+            </div>
+
+            <div class="customize-accessories-grid" id="customize-accessories-grid"></div>
+          </section>
+        </section>
+
+        <!-- =================================================
+             SCREEN B: + POMODORO & SES MİKSERİ
+             ================================================= -->
+        <section class="screen" id="screen-mixer" data-screen="mixer">
+          <header class="top-header compact">
+            <div>
+              <h1 class="page-title" data-i18n="mixerTitle">Odak Ortamını Kur</h1>
+              <p class="page-subtitle" data-i18n="mixerSubtitle">Süreni ayarla, ambiyans seslerini harmanla</p>
+            </div>
+          </header>
+
+          <!-- Timer & Tactile Rotary Dial Card -->
+          <section class="soft-card dial-card">
+            <div class="template-chips" id="template-chips"></div>
+
+            <div class="rotary-dial-stage">
+              <div class="rotary-dial" id="rotary-dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="5" aria-valuemax="120" aria-valuenow="25">
+                <svg class="dial-svg" viewBox="0 0 240 240">
+                  <g id="dial-ticks"></g>
+                  <circle class="dial-track" cx="120" cy="120" r="92" />
+                  <circle class="dial-progress" id="dial-progress" cx="120" cy="120" r="92" stroke-dasharray="578.05" stroke-dashoffset="457" />
+                </svg>
+                <div class="dial-center-disc">
+                  <span class="dial-value" id="dial-value">25</span>
+                  <span class="dial-unit" data-i18n="dialMinutes">dakika</span>
+                  <div class="dial-break-pill" id="dial-break-pill">+ 5 dk mola</div>
+                </div>
+                <div class="dial-thumb" id="dial-thumb" aria-hidden="true">
+                  <span class="dial-thumb-dimple"></span>
+                </div>
+              </div>
+              <div class="dial-fine-controls">
+                <button class="fine-btn" id="dial-minus" aria-label="-5">−5</button>
+                <span class="dial-hint" data-i18n="dialHint">Süreyi ayarlamak için kadranı çevir</span>
+                <button class="fine-btn" id="dial-plus" aria-label="+5">+5</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Expanded Ambient & Studio Sound Mixer Card (10 Layers + Category Filter) -->
+          <section class="soft-card mixer-card">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title" data-i18n="soundMixerTitle">Ambiyans &amp; Ortam Sesleri</h2>
+                <p class="section-sub" id="active-sounds-counter">2 ses açık</p>
+              </div>
+              <div class="mixer-head-actions">
+                <button class="pill-toggle-btn" id="audio-preview-btn">
+                  <span class="preview-wave"><i></i><i></i><i></i></span>
+                  <span id="audio-preview-label" data-i18n="previewOff">Sesi Dinle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sound Category Filter Pills -->
+            <div class="filter-pills-row" id="sound-cat-pills">
+              <button class="filter-pill active" data-sound-cat="all" data-i18n="soundCatAll">Tümü</button>
+              <button class="filter-pill" data-sound-cat="nature" data-i18n="soundCatNature">Doğa</button>
+              <button class="filter-pill" data-sound-cat="spaces" data-i18n="soundCatSpaces">Mekan</button>
+              <button class="filter-pill" data-sound-cat="studio" data-i18n="soundCatStudio">Atölye</button>
+              <button class="filter-pill ghost" id="mute-all-sounds-btn" data-i18n="muteAll">Sustur</button>
+            </div>
+
+            <div class="sound-layers-list" id="sound-layers-list"></div>
+          </section>
+
+          <!-- Built-in Sofi Radio & External Music Apps -->
+          <section class="soft-card music-card">
+            <div class="card-head">
+              <h2 class="section-title" data-i18n="musicSectionTitle">Müzik &amp; Sofi Radyo</h2>
+              <button class="lofi-power-pill" id="lofi-toggle-btn" aria-pressed="false">
+                <span class="lofi-dot"></span>
+                <span id="lofi-toggle-text" data-i18n="lofiStopped">Duraklatıldı</span>
+              </button>
+            </div>
+
+            <div class="lofi-stations-grid" id="lofi-stations-grid"></div>
+
+            <div class="divider-soft"></div>
+
+            <p class="mini-label" data-i18n="connectMusicHint">Dış Hesaplar</p>
+            <div class="external-music-list" id="mixer-music-apps"></div>
+          </section>
+
+          <!-- Save & Start Action Bar -->
+          <div class="mixer-cta-row">
+            <button class="btn-secondary tactile-press" id="open-save-preset-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/>
+                <path d="M17 21v-8H7v8"/>
+                <path d="M7 3v5h8"/>
+              </svg>
+              <span data-i18n="savePresetBtn">Bu Ortamı Kaydet</span>
+            </button>
+            <button class="btn-primary tactile-press" id="start-focus-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.8v12.4c0 .9.98 1.45 1.75.98l9.8-6.2a1.15 1.15 0 0 0 0-1.96l-9.8-6.2A1.15 1.15 0 0 0 8 5.8Z"/>
+              </svg>
+              <span data-i18n="startFocusBtn">Odaklanmaya Başla</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =================================================
+             SCREEN D: HESAP (CLICKABLE TABBED HUB — NO LONG SCROLL)
+             ================================================= -->
+        <section class="screen" id="screen-account" data-screen="account">
+          <header class="top-header compact">
+            <h1 class="page-title" data-i18n="accountTitle">Hesabım</h1>
+            <div class="top-actions">
+              <button class="icon-btn" data-nav="notifications" aria-label="Bildirimler">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 4.5 2 6 2 6H4.5s2-1.5 2-6Z"/>
+                  <path d="M10.2 19a2 2 0 0 0 3.6 0"/>
+                </svg>
+                <span class="notif-dot" id="account-notif-dot"></span>
+              </button>
+              <button class="icon-btn" data-nav="settings" aria-label="Ayarlar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3.2"/>
+                  <path d="M19.4 15a1.6 1.6 0 0 0 .32 1.76l.06.06a1.9 1.9 0 0 1-2.68 2.68l-.06-.06a1.6 1.6 0 0 0-1.76-.32 1.6 1.6 0 0 0-.96 1.46V21a1.9 1.9 0 0 1-3.8 0v-.08a1.6 1.6 0 0 0-.96-1.46 1.6 1.6 0 0 0-1.76.32l-.06.06a1.9 1.9 0 1 1-2.68-2.68l.06-.06a1.6 1.6 0 0 0 .32-1.76 1.6 1.6 0 0 0-1.46-.96H3a1.9 1.9 0 0 1 0-3.8h.08a1.6 1.6 0 0 0 1.46-.96 1.6 1.6 0 0 0-.32-1.76l-.06-.06a1.9 1.9 0 0 1 2.68-2.68l.06.06a1.6 1.6 0 0 0 1.76.32h.04a1.6 1.6 0 0 0 .92-1.46V3a1.9 1.9 0 0 1 3.8 0v.08a1.6 1.6 0 0 0 .96 1.46 1.6 1.6 0 0 0 1.76-.32l.06-.06a1.9 1.9 0 0 1 2.68 2.68l-.06.06a1.6 1.6 0 0 0-.32 1.76v.04a1.6 1.6 0 0 0 1.46.92H21a1.9 1.9 0 0 1 0 3.8h-.08a1.6 1.6 0 0 0-1.52.96Z"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Compact Profile Card -->
+          <section class="soft-card profile-card compact">
+            <div class="profile-row">
+              <button class="profile-avatar-lg" id="account-avatar" data-nav="customize" aria-label="Avatarını Süsle"></button>
+              <div class="profile-info">
+                <div class="profile-name-row">
+                  <h2 class="profile-name" id="account-name">@trakyadacicek</h2>
+                  <button class="mini-edit-btn" id="account-edit-username-btn" data-nav="settings" aria-label="Kullanıcı adını düzenle">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                    </svg>
+                  </button>
+                </div>
+                <p class="profile-role" id="account-email">trakyadacicek@sofi.app</p>
+              </div>
+              <button class="coin-pill tactile-press" id="account-coin-pill" data-nav="customize" aria-label="Sofi Coin">
+                <span class="coin-icon" aria-hidden="true"></span>
+                <span id="account-coin-val">50</span>
+              </button>
+            </div>
+            <div class="profile-stats-row">
+              <div class="stat-pill">
+                <span class="stat-val" id="stat-hours">0.8</span>
+                <span class="stat-lbl" data-i18n="statHours">Saat</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-val" id="stat-sessions">2</span>
+                <span class="stat-lbl" data-i18n="statSessions">Seans</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-val" id="stat-streak">3</span>
+                <span class="stat-lbl" data-i18n="statStreak">Gün Seri</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4-Way Clickable Hub Navigation (Zero Endless Scrolling) -->
+          <div class="account-hub-tabs" role="tablist">
+            <button class="hub-tab active" data-account-tab="spaces" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="7" height="7" rx="2"/>
+                <rect x="13" y="4" width="7" height="7" rx="2"/>
+                <rect x="4" y="13" width="7" height="7" rx="2"/>
+                <rect x="13" y="13" width="7" height="7" rx="2"/>
+              </svg>
+              <span data-i18n="tabSpaces">Ortamlar</span>
+            </button>
+            <button class="hub-tab" data-account-tab="badges" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="9" r="5.5"/>
+                <path d="M8.5 14l-1.5 7 5-2.6 5 2.6-1.5-7"/>
+              </svg>
+              <span data-i18n="tabBadges">Rozetler</span>
+            </button>
+            <button class="hub-tab" data-account-tab="friends" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8.5" r="3"/>
+                <path d="M3.5 18.5c.8-2.8 3-4.2 5.5-4.2s4.7 1.4 5.5 4.2"/>
+                <circle cx="16.5" cy="9.5" r="2.4"/>
+                <path d="M16.5 14.5c1.8 0 3.3 1 4 3.2"/>
+              </svg>
+              <span data-i18n="tabFriends">Arkadaşlar</span>
+            </button>
+            <button class="hub-tab" data-account-tab="avatars" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.5"/>
+                <path d="M9 10.5h.01M15 10.5h.01M9.2 14.5c.9 1.2 4.7 1.2 5.6 0"/>
+              </svg>
+              <span data-i18n="tabAvatars">Avatarlar</span>
+            </button>
+          </div>
+
+          <!-- HUB PANEL 1: Kayıtlı Ortamlarım (Palette Colored) -->
+          <div class="account-panel active" id="panel-spaces">
+            <div class="saved-envs-list" id="saved-envs-list"></div>
+          </div>
+
+          <!-- HUB PANEL 2: Ödül Rafı (All 17 Badges + 4 Category Filter Pills) -->
+          <div class="account-panel hidden" id="panel-badges">
+            <section class="soft-card badges-card">
+              <div class="card-head">
+                <h2 class="section-title" data-i18n="badgesTitle">Ödül Rafı</h2>
+                <span class="badge-counter-pill" id="badges-count-pill">2/17 Rozet</span>
+              </div>
+              <div class="filter-pills-row" id="badge-cat-pills">
+                <button class="filter-pill active" data-badge-cat="all" data-i18n="badgeCatAll">Tümü</button>
+                <button class="filter-pill" data-badge-cat="time" data-i18n="badgeCatTime">Zaman</button>
+                <button class="filter-pill" data-badge-cat="ambient" data-i18n="badgeCatAmbient">Ses</button>
+                <button class="filter-pill" data-badge-cat="social" data-i18n="badgeCatSocial">Sosyal</button>
+                <button class="filter-pill" data-badge-cat="creative" data-i18n="badgeCatCreative">Üretim</button>
+              </div>
+              <div class="badges-grid" id="badges-grid"></div>
+            </section>
+          </div>
+
+          <!-- HUB PANEL 3: Arkadaşlar & Ortak Pomodoro -->
+          <div class="account-panel hidden" id="panel-friends">
+            <section class="soft-card friends-card">
+              <div class="invite-code-box">
+                <div class="my-code-row">
+                  <div>
+                    <span class="mini-label" data-i18n="yourInviteCode">Davet Kodun</span>
+                    <strong class="invite-code-val" id="my-invite-code">SOFI-4829</strong>
+                  </div>
+                  <button class="chip-action-btn" id="copy-code-btn" data-i18n="copyCode">Kopyala</button>
+                </div>
+                <form class="add-friend-form" id="add-friend-form">
+                  <input type="text" id="friend-code-input" class="soft-input" placeholder="Davet kodu gir (örn: SOFI-7712)" autocomplete="off" />
+                  <button type="submit" class="btn-sage-sm tactile-press" data-i18n="addFriendBtn">Ekle</button>
+                </form>
+              </div>
+
+              <div class="nudge-accepted-banner hidden" id="nudge-accepted-banner">
+                <span id="nudge-accepted-text"></span>
+                <button class="btn-sage-sm" id="nudge-join-btn" data-i18n="joinNowBtn">Birlikte Başla</button>
+              </div>
+
+              <div class="friends-list" id="friends-list"></div>
+            </section>
+          </div>
+
+          <!-- HUB PANEL 4: Avatar Koleksiyonu (Veggie Unlockables) -->
+          <div class="account-panel hidden" id="panel-avatars">
+            <section class="soft-card avatars-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="section-title" data-i18n="avatarsTitle">Avatar Koleksiyonu</h2>
+                  <p class="section-sub" data-i18n="avatarsSubtitle">Odaklanma süren arttıkça yeni sevimli avatarların kilidi açılır.</p>
+                </div>
+                <button class="btn-sage-sm tactile-press" data-nav="customize" data-i18n="customizeBtnFromAvatars">Avatarını Süsle</button>
+              </div>
+              <div class="avatar-collection-grid" id="avatar-collection-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- =================================================
+             SCREEN E: BİLDİRİMLER (NOTIFICATIONS)
+             ================================================= -->
+        <section class="screen" id="screen-notifications" data-screen="notifications">
+          <header class="top-header subpage">
+            <button class="icon-btn back-btn" id="notif-back-btn" aria-label="Geri">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <div>
+              <h1 class="page-title" data-i18n="notificationsTitle">Bildirimler</h1>
+              <p class="page-subtitle" data-i18n="notificationsSubtitle">Ortak odaklanma davetleri</p>
+            </div>
+          </header>
+
+          <div class="notifications-list" id="notifications-list"></div>
+        </section>
+
+        <!-- =================================================
+             SCREEN F: AYARLAR (SETTINGS)
+             ================================================= -->
+        <section class="screen" id="screen-settings" data-screen="settings">
+          <header class="top-header subpage">
+            <button class="icon-btn back-btn" id="settings-back-btn" aria-label="Geri">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <h1 class="page-title" data-i18n="settingsTitle">Ayarlar</h1>
+          </header>
+
+          <!-- Account, Email & Username -->
+          <section class="soft-card settings-group">
+            <p class="mini-label" data-i18n="settingsAccountSection">Hesap &amp; E-posta Girişi</p>
+            <div class="settings-email-box">
+              <span class="settings-email-label" data-i18n="settingsSignedInAs">Giriş yapılan e-posta</span>
+              <strong class="settings-email-val" id="settings-email-display">trakyadacicek@sofi.app</strong>
+            </div>
+
+            <form class="username-edit-form" id="settings-username-form">
+              <label class="settings-field-lbl" for="settings-username-input" data-i18n="settingsUsernameLabel">Kullanıcı Adın</label>
+              <div class="username-input-row">
+                <div class="at-input-wrap">
+                  <span class="at-prefix">@</span>
+                  <input type="text" id="settings-username-input" class="soft-input at-input" maxlength="22" autocomplete="off" placeholder="trakyadacicek" />
+                </div>
+                <button type="submit" class="btn-sage-sm tactile-press" data-i18n="settingsSaveUsernameBtn">Güncelle</button>
+              </div>
+            </form>
+
+            <div class="divider-soft"></div>
+
+            <button class="btn-secondary full tactile-press settings-logout-btn" id="settings-logout-btn" data-i18n="settingsLogoutBtn">
+              Çıkış Yap / Hesap Değiştir
+            </button>
+          </section>
+
+          <!-- Appearance & Language -->
+          <section class="soft-card settings-group">
+            <p class="mini-label" data-i18n="settingsAppearance">Görünüm &amp; Dil</p>
+
+            <div class="setting-row">
+              <div class="setting-text">
+                <strong data-i18n="languageLabel">Uygulama Dili</strong>
+              </div>
+              <div class="segmented-control">
+                <button class="seg-btn" data-lang-choice="tr">TR</button>
+                <button class="seg-btn" data-lang-choice="en">EN</button>
+              </div>
+            </div>
+
+            <div class="divider-soft"></div>
+
+            <div class="setting-row">
+              <div class="setting-text">
+                <strong data-i18n="themeLabel">Karanlık Tema</strong>
+                <span data-i18n="themeDesc">Mat kömür grisi, göz yormayan arayüz</span>
+              </div>
+              <label class="soft-switch">
+                <input type="checkbox" id="theme-toggle-input" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="divider-soft"></div>
+
+            <div class="setting-row">
+              <div class="setting-text">
+                <strong data-i18n="settingsTactile">Dokunsal Ses Efektleri</strong>
+                <span data-i18n="tactileDesc">Döner kadranda hafif tık sesi çal</span>
+              </div>
+              <label class="soft-switch">
+                <input type="checkbox" id="tactile-toggle-input" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Profile Avatar Customization -->
+          <section class="soft-card settings-group">
+            <p class="mini-label" data-i18n="settingsProfile">Profil Avatarı</p>
+            <div class="avatar-settings-preview">
+              <div class="profile-avatar-lg" id="settings-avatar-preview"></div>
+              <div class="avatar-upload-actions">
+                <span class="avatar-helper" data-i18n="chooseAvatar">Açık Avatarlarından Seç</span>
+                <label class="chip-action-btn upload-label">
+                  <input type="file" id="avatar-file-input" accept="image/*" hidden />
+                  <span data-i18n="uploadPhoto">Cihazdan Yükle</span>
+                </label>
+              </div>
+            </div>
+            <div class="avatar-choices-row" id="avatar-choices-row"></div>
+          </section>
+
+          <!-- Connected Music Apps -->
+          <section class="soft-card settings-group">
+            <p class="mini-label" data-i18n="settingsMusic">Bağlı Müzik Uygulamaları</p>
+            <div class="external-music-list" id="settings-music-apps"></div>
+          </section>
+
+          <!-- Reset Demo Data -->
+          <div class="settings-footer-actions">
+            <button class="btn-ghost-danger" id="reset-demo-btn" data-i18n="resetDemoBtn">Örnek Verileri Sıfırla</button>
+          </div>
+        </section>
+
+        <!-- =================================================
+             SCREEN C: AKTİF ODAKLANMA (FULL-SCREEN DIMMED FOCUS)
+             ================================================= -->
+        <section class="focus-screen hidden" id="screen-focus" aria-hidden="true">
+          <div class="focus-ambient-aura" aria-hidden="true"></div>
+
+          <div class="focus-top-bar">
+            <div class="co-focus-pill hidden" id="co-focus-pill">
+              <div class="co-focus-avatars" id="co-focus-avatars"></div>
+              <span class="co-focus-text" id="co-focus-text">@fushfe ile odaklanıyorsun</span>
+              <span class="co-focus-dot"></span>
+            </div>
+            <button class="demo-finish-chip" id="demo-finish-btn" data-i18n="demoCompleteBtn">Demo: Süreyi Bitir</button>
+          </div>
+
+          <div class="focus-center">
+            <span class="focus-phase-pill" id="focus-phase-pill" data-i18n="focusPhase">Odaklanma</span>
+
+            <div class="focus-ring-wrap">
+              <svg class="focus-ring-svg" viewBox="0 0 260 260">
+                <circle class="focus-ring-bg" cx="130" cy="130" r="112" />
+                <circle class="focus-ring-fg" id="focus-ring-fg" cx="130" cy="130" r="112" stroke-dasharray="703.72" stroke-dashoffset="0" />
+              </svg>
+              <div class="focus-time-readout">
+                <div class="focus-countdown" id="focus-countdown">25:00</div>
+                <div class="focus-env-name" id="focus-env-name">Klasik · Yağmur</div>
+              </div>
+            </div>
+
+            <div class="focus-quiet-controls">
+              <button class="focus-circle-btn" id="focus-pause-btn" aria-label="Duraklat"></button>
+              <button class="focus-circle-btn" id="focus-sound-drawer-btn" aria-label="Sesler">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="focus-bottom">
+            <button class="hold-exit-btn" id="hold-exit-btn" type="button">
+              <span class="hold-exit-fill" id="hold-exit-fill"></span>
+              <span class="hold-exit-label" id="hold-exit-label" data-i18n="holdToEndIdle">Bitirmek için 2 sn basılı tut</span>
+            </button>
+          </div>
+
+          <!-- Inline Quiet Sound Adjustment Sheet inside Focus -->
+          <div class="focus-sound-sheet hidden" id="focus-sound-sheet">
+            <div class="sheet-handle"></div>
+            <div class="card-head">
+              <h3 class="section-title" data-i18n="soundMixerTitle">Ambiyans &amp; Ortam Sesleri</h3>
+              <button class="icon-btn small" id="close-focus-sound-sheet" aria-label="Kapat">✕</button>
+            </div>
+            <div class="sound-layers-list compact scrollable-sheet-list" id="focus-sound-layers"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- =================================================
+           BOTTOM NAVIGATION BAR (5 SLOTS: Ana Sayfa · Gruplar · + · Süsle · Hesap)
+           ================================================= -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Ana Menü">
+        <button class="nav-item active" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 10.5L12 4l8 6.5V19a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19v-8.5Z"/>
+            <path d="M9.5 20.8v-6.2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6.2"/>
+          </svg>
+          <span data-i18n="navHome">Ana Sayfa</span>
+        </button>
+
+        <button class="nav-item" data-nav="groups">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8.5" r="3"/>
+            <path d="M3.5 18.5c.8-2.8 3-4.2 5.5-4.2s4.7 1.4 5.5 4.2"/>
+            <circle cx="16.8" cy="9.5" r="2.3"/>
+            <path d="M16.8 14.5c1.8 0 3.2 1 3.9 3.1"/>
+          </svg>
+          <span data-i18n="navGroups">Gruplar</span>
+        </button>
+
+        <button class="nav-center-plus tactile-press" data-nav="mixer" aria-label="Pomodoro Oluştur">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+
+        <button class="nav-item" data-nav="customize">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2 5.2L19.5 10l-5.5 1.8L12 17l-2-5.2L4.5 10 10 8.2 12 3Z"/>
+            <path d="M18.5 16l.9 2.1L21.5 19l-2.1.9-.9 2.1-.9-2.1L15.5 19l2.1-.9.9-2.1Z"/>
+          </svg>
+          <span data-i18n="navCustomize">Süsle</span>
+        </button>
+
+        <button class="nav-item" data-nav="account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8.5" r="3.6"/>
+            <path d="M5 19.6c1.2-3.4 4-5.1 7-5.1s5.8 1.7 7 5.1"/>
+          </svg>
+          <span data-i18n="navAccount">Hesap</span>
+        </button>
+      </nav>
+
+      <!-- =================================================
+           EMAIL LOGIN & USERNAME CREATION OVERLAY
+           ================================================= -->
+      <section class="auth-screen hidden" id="screen-auth" aria-hidden="true">
+        <div class="auth-scroll">
+          <div class="auth-hero">
+            <div class="auth-wordmark-wrap">
+              <img class="sofi-wordmark auth light-only" src="assets/icons/sofi-logo-light.png" alt="Sofi" />
+              <img class="sofi-wordmark auth dark-only" src="assets/icons/sofi-logo-dark.png" alt="Sofi" />
+            </div>
+            <div class="auth-veggie-trio" aria-hidden="true">
+              <span class="auth-mini-veg"><img src="assets/avatars/tomato.png" alt="" /></span>
+              <span class="auth-mini-veg mid"><img src="assets/avatars/peach.png" alt="" /></span>
+              <span class="auth-mini-veg"><img src="assets/avatars/watermelon.png" alt="" /></span>
+            </div>
+            <h1 class="auth-title" data-i18n="authWelcomeTitle">Sofi'ye Hoş Geldin</h1>
+            <p class="auth-subtitle" data-i18n="authWelcomeSub">E-postanla giriş yap, benzersiz kullanıcı adını oluştur ve odak masana otur.</p>
+          </div>
+
+          <div class="soft-card auth-card">
+            <div class="auth-mode-tabs" role="tablist">
+              <button type="button" class="auth-mode-tab active" data-auth-mode="login" data-i18n="authTabLogin">Giriş Yap</button>
+              <button type="button" class="auth-mode-tab" data-auth-mode="register" data-i18n="authTabRegister">Kayıt Ol</button>
+            </div>
+
+            <form id="auth-form" class="auth-form" novalidate>
+              <div class="auth-field">
+                <label class="auth-label" for="auth-email-input" data-i18n="authEmailLabel">E-posta Adresi</label>
+                <input type="email" id="auth-email-input" class="soft-input" placeholder="ornek@mail.com" autocomplete="email" required />
+              </div>
+
+              <div class="auth-field">
+                <label class="auth-label" for="auth-password-input" data-i18n="authPasswordLabel">Şifre</label>
+                <div class="password-input-wrap">
+                  <input type="password" id="auth-password-input" class="soft-input" placeholder="En az 6 karakter" autocomplete="current-password" required />
+                  <button type="button" class="pwd-eye-btn" id="auth-pwd-toggle" aria-label="Şifreyi göster">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-field" id="auth-username-field">
+                <label class="auth-label" for="auth-username-input" data-i18n="authUsernameLabel">Kullanıcı Adı</label>
+                <div class="at-input-wrap">
+                  <span class="at-prefix">@</span>
+                  <input type="text" id="auth-username-input" class="soft-input at-input" maxlength="22" placeholder="örn: trakyadacicek" autocomplete="username" />
+                </div>
+                <p class="auth-hint" data-i18n="authUsernameHint">Gerçek isim yerine sadece kullanıcı adın görünür (örn: trakyadacicek)</p>
+                <div class="username-suggestions">
+                  <span class="suggest-lbl" data-i18n="authUsernameSuggestLabel">Hızlı öneriler:</span>
+                  <button type="button" class="suggest-chip" data-suggest-username="trakyadacicek">@trakyadacicek</button>
+                  <button type="button" class="suggest-chip" data-suggest-username="geceeskizi">@geceeskizi</button>
+                  <button type="button" class="suggest-chip" data-suggest-username="bulutkahvesi">@bulutkahvesi</button>
+                </div>
+              </div>
+
+              <p class="auth-error hidden" id="auth-error-msg"></p>
+
+              <button type="submit" class="btn-primary full tactile-press" id="auth-submit-btn" data-i18n="authLoginSubmit">
+                E-posta ile Giriş Yap
+              </button>
+            </form>
+
+            <div class="auth-divider"><span>veya</span></div>
+
+            <button type="button" class="btn-secondary full tactile-press auth-demo-btn" id="auth-demo-btn" data-i18n="authQuickDemoBtn">
+              Hızlı Demo Girişi (@trakyadacicek)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+           MODALS & OVERLAYS (Inside Device Frame)
+           ================================================= -->
+      <div class="modal-backdrop hidden" id="modal-backdrop">
+        <!-- 1. Guide Reader Bottom Sheet -->
+        <div class="bottom-sheet hidden" id="modal-guide">
+          <div class="sheet-handle"></div>
+          <div class="guide-modal-header">
+            <span class="guide-ratio-badge" id="guide-modal-ratio">25 / 5</span>
+            <button class="icon-btn small" data-close-modal aria-label="Kapat">✕</button>
+          </div>
+          <h3 class="modal-title" id="guide-modal-title">Klasik Pomodoro</h3>
+          <p class="modal-tag" id="guide-modal-tag">Başlangıç &amp; Dengeli</p>
+          <div class="guide-modal-block">
+            <h4 data-i18n="guideHowTitle">Nasıl Uygulanır?</h4>
+            <p id="guide-modal-how"></p>
+          </div>
+          <div class="guide-modal-block">
+            <h4 data-i18n="guideBestForTitle">Hangi Süreç İçin İdeal?</h4>
+            <p id="guide-modal-best"></p>
+          </div>
+          <button class="btn-primary full tactile-press" id="guide-try-preset-btn" data-i18n="guideTryBtn">Bu Şablonu Mikserde Aç</button>
+        </div>
+
+        <!-- 2. Save Environment Modal (with 6-Color Palette Picker!) -->
+        <div class="bottom-sheet hidden" id="modal-save-env">
+          <div class="sheet-handle"></div>
+          <h3 class="modal-title" data-i18n="saveModalTitle">Bu Ortamı Kaydet</h3>
+          <p class="modal-desc" data-i18n="saveModalDesc">Süre ve ses karışımına isim ve palet rengi seç, tek dokunuşla başlat.</p>
+          <input type="text" id="save-env-name" class="soft-input large" maxlength="32" placeholder="Örn: Gece Maket Masası" />
+
+          <p class="mini-label" style="margin-top: 14px;" data-i18n="chooseColorLabel">Ortam Rengi Seç</p>
+          <div class="color-palette-picker" id="color-palette-picker"></div>
+
+          <p class="mini-label" style="margin-top: 14px;" data-i18n="chooseAccent">İkon Seç</p>
+          <div class="env-icon-picker" id="env-icon-picker">
+            <button type="button" class="env-icon-opt active" data-env-icon="moon"></button>
+            <button type="button" class="env-icon-opt" data-env-icon="rain"></button>
+            <button type="button" class="env-icon-opt" data-env-icon="forest"></button>
+            <button type="button" class="env-icon-opt" data-env-icon="fireplace"></button>
+            <button type="button" class="env-icon-opt" data-env-icon="cafe"></button>
+            <button type="button" class="env-icon-opt" data-env-icon="cat"></button>
+          </div>
+
+          <div class="modal-btn-row">
+            <button class="btn-secondary" data-close-modal data-i18n="cancelBtn">Vazgeç</button>
+            <button class="btn-primary" id="confirm-save-env-btn" data-i18n="confirmSaveBtn">Kaydet</button>
+          </div>
+        </div>
+
+        <!-- 3. Badge Detail Modal -->
+        <div class="center-dialog hidden" id="modal-badge">
+          <div class="badge-dialog-icon" id="badge-dialog-icon"></div>
+          <span class="badge-dialog-status" id="badge-dialog-status">Kazanıldı</span>
+          <h3 class="modal-title" id="badge-dialog-name">İlk Kıvılcım</h3>
+          <p class="modal-desc" id="badge-dialog-desc"></p>
+          <button class="btn-secondary full" data-close-modal>OK</button>
+        </div>
+
+        <!-- 4. Early Exit Soft Feedback Dialog -->
+        <div class="center-dialog hidden" id="modal-early-exit">
+          <div class="soft-feedback-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="var(--clay-soft)"/>
+              <path d="M24 14v11l7 4" stroke="var(--clay-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="modal-title" data-i18n="earlyExitTitle">Seans Erken Sonlandı</h3>
+          <p class="modal-desc" id="early-exit-message"></p>
+          <button class="btn-primary full tactile-press" id="early-exit-home-btn" data-i18n="backHomeBtn">Ana Sayfaya Dön</button>
+        </div>
+
+        <!-- 5. Session Complete & Badge/Avatar Celebration Dialog -->
+        <div class="center-dialog celebration hidden" id="modal-complete">
+          <div class="celebration-rings" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="celebration-icon" id="celebration-icon"></div>
+          <span class="celebration-badge-pill hidden" id="celebration-new-badge" data-i18n="newBadgeUnlocked">Yeni Ödül Kazandın!</span>
+          <h3 class="modal-title" data-i18n="completeTitle">Harika Bir Seans!</h3>
+          <p class="modal-desc" id="complete-message"></p>
+          <div class="celebration-unlocked-list hidden" id="celebration-unlocked-list"></div>
+          <div class="modal-btn-col">
+            <button class="btn-primary full tactile-press" id="complete-start-break-btn">Molayı Başlat (5 dk)</button>
+            <button class="btn-secondary full tactile-press" id="complete-home-btn" data-i18n="finishAndHomeBtn">Ana Sayfaya Dön</button>
+          </div>
+        </div>
+        <!-- 6. Schedule / Create Pomodoro Group Modal -->
+        <div class="bottom-sheet hidden" id="modal-create-group">
+          <div class="sheet-handle"></div>
+          <h3 class="modal-title" data-i18n="groupCreateModalTitle">Pomodoro Grubu Planla</h3>
+          <p class="modal-desc" data-i18n="groupCreateModalDesc">Saatini ve odak düzenini seç, diğer kullanıcılar da katılabilsin.</p>
+
+          <p class="mini-label" data-i18n="groupTitleLabel">Grup Başlığı</p>
+          <input type="text" id="create-group-title" class="soft-input" maxlength="36" placeholder="Örn: Gece Teslim Masası" />
+
+          <div class="create-group-row">
+            <div>
+              <p class="mini-label" style="margin-top: 12px;" data-i18n="groupTimeLabel">Başlangıç Saati</p>
+              <input type="time" id="create-group-time" class="soft-input" value="20:00" />
+            </div>
+            <div>
+              <p class="mini-label" style="margin-top: 12px;" data-i18n="groupSoundLabel">Ambiyans</p>
+              <select id="create-group-sound" class="soft-input">
+                <option value="rain">Yağmur &amp; Kütüphane</option>
+                <option value="fireplace">Şömine &amp; Kedi</option>
+                <option value="cafe">Kafe &amp; Sofi Radyo</option>
+                <option value="forest">Orman Esintisi</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="mini-label" style="margin-top: 12px;" data-i18n="groupRatioLabel">Pomodoro Düzeni</p>
+          <div class="group-ratio-picker" id="group-ratio-picker">
+            <button type="button" class="ratio-chip active" data-group-ratio="50-15">50 × 15</button>
+            <button type="button" class="ratio-chip" data-group-ratio="50-10">50 × 10</button>
+            <button type="button" class="ratio-chip" data-group-ratio="25-5">25 × 5</button>
+            <button type="button" class="ratio-chip" data-group-ratio="45-15">45 × 15</button>
+          </div>
+
+          <div class="modal-btn-row" style="margin-top: 16px;">
+            <button class="btn-secondary" data-close-modal data-i18n="cancelBtn">Vazgeç</button>
+            <button class="btn-primary" id="confirm-create-group-btn" data-i18n="groupCreateConfirmBtn">Grubu Yayınla</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Container -->
+      <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    </div><!-- /.device-frame -->
+  </div><!-- /.studio-stage -->
+
+  <script src="i18n.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
